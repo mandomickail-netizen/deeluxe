@@ -1,0 +1,177 @@
+:root{
+  --gold: #d4af37;
+  --gold-dark: #b08823;
+  --bg: #0b0b0c;
+  --panel: #0f0f10;
+  --muted: #d3cfc9;
+  --accent: #d7c79b;
+}
+
+/* Base */
+html,body{
+  height:100%;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  margin:0;
+  padding:0;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  backdrop-filter: blur(4px);
+}
+.logo-placeholder {
+  width:200px;
+  height:60px;
+  background: linear-gradient(90deg, rgba(212,175,55,0.12), rgba(212,175,55,0.04));
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  font-weight:600;
+  font-family: 'Playfair Display', serif;
+  font-size:1rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  position: relative;
+}
+.brand-name { font-family: 'Playfair Display', serif; color: var(--gold); font-size: .95rem; letter-spacing:.6px; }
+.brand-tag { font-size:.75rem; color:#a99b7f; margin-top:2px; }
+
+/* shimmering effect for logo placeholder */
+.logo-placeholder::after{
+  content: "";
+  position: absolute;
+  width: 60px;
+  height: 80px;
+  transform: rotate(20deg);
+  left: -80px;
+  top: -20px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.08), rgba(255,255,255,0.0));
+  animation: shimmer 3s infinite;
+  pointer-events:none;
+  border-radius:6px;
+}
+@keyframes shimmer {
+  0% { transform: translateX(-120px) skewX(-15deg) }
+  100% { transform: translateX(380px) skewX(-15deg) }
+}
+
+/* Hero */
+.hero {
+  padding: 100px 0 80px;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at top, rgba(212,175,55,0.04), transparent 30%),
+    linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+}
+.hero h1{
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  margin-bottom:8px;
+  letter-spacing: 0.6px;
+}
+.hero .lead { color:#cfc7bf; font-size:1.05rem; margin-bottom:18px; }
+
+.btn-dee {
+  background: linear-gradient(180deg,var(--gold),var(--gold-dark));
+  color: #000;
+  font-weight:600;
+  border-radius: 30px;
+  padding: 10px 26px;
+  box-shadow: 0 8px 24px rgba(212,175,55,0.12);
+  transition: transform .18s ease, box-shadow .18s ease;
+  border: none;
+}
+.btn-dee:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,0.45); }
+
+/* Products */
+.card-dee {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card-dee:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+.product-img {
+  width:100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  background: #151515;
+  display:block;
+}
+.price-tag {
+  color: var(--gold);
+  font-weight:700;
+  font-family: 'Playfair Display', serif;
+  font-size:1.05rem;
+}
+
+/* Headings & text */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+.section-sub { color:#bfb6aa; font-size:.95rem; margin-bottom:8px; }
+.info-text { color:#bfb6aa; }
+.muted { color:#a99b7f; }
+.accent { color: var(--accent); }
+
+/* About panels */
+.about-panel {
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  border-radius: 12px;
+  padding: 28px;
+  color: #cfc7bf;
+}
+.about-image { max-width:360px; border-radius:12px; box-shadow:0 18px 40px rgba(0,0,0,0.6); }
+
+/* Forms */
+.form-control, .form-control:focus {
+  background: #070707;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #ddd;
+  border-radius:8px;
+  box-shadow:none;
+}
+
+/* Footer */
+footer {
+  padding: 28px 0;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  color: #bdb6ad;
+  font-size: .95rem;
+}
+
+/* small screens */
+@media (max-width:576px){
+  .hero { padding: 72px 16px; }
+  .logo-placeholder { width:150px; height:48px; font-size:.9rem; }
+}
+.logo {
+  height: 60px;    /* you can change this size */
+  width: auto;
+}
+.logo-circle{
+  height:56px;
+  width:56px;
+  object-fit:cover;
+  border-radius:50%;
+  display:inline-block;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.6), inset 0 -2px 8px rgba(212,175,55,0.06);
+  border: 2px solid rgba(212,175,55,0.12);
+  background: linear-gradient(180deg, rgba(0,0,0,0.25), transparent);
+}
